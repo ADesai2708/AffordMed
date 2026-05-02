@@ -95,13 +95,14 @@ http://localhost:3000
 
 This project focuses on API integration, clean UI design, and maintaining a proper project structure while following the given guidelines.
 
+
 ## Screenshots
 
 ### Home Page
-![Home](C:\Users\anjali desai\OneDrive\Documents\Semester 6\notification-app\images\Screenshot 2026-05-02 125040.png)
+![Home](images/home.png)
 
 ### Filter Functionality
-![Filter](C:\Users\anjali desai\OneDrive\Documents\Semester 6\notification-app\images\Screenshot 2026-05-02 125142.png)
+![Filter](images/filter.png)
 
 ### Priority Page
-![Priority](C:\Users\anjali desai\OneDrive\Documents\Semester 6\notification-app\images\Screenshot 2026-05-02 125201.png)
+![Priority](images/priority.png)
