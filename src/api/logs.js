@@ -1,7 +1,5 @@
 import axios from "axios";
 
-const BASE_URL = "http://20.207.122.201/evaluation-service";
-
 let TOKEN = "";
 
 export const set_Logger_Token = (token) => {
@@ -11,7 +9,7 @@ export const set_Logger_Token = (token) => {
 export const Log = async (stack, level, pkg, message) => {
   try {
     await axios.post(
-      `${BASE_URL}/logs`,
+      "/evaluation-service/logs",
       {
         stack,
         level,

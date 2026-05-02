@@ -1,22 +1,43 @@
 import axios from "axios";
-import { Log } from "./log";
+import { Log } from "../logging_middleware/logs";
 
-const BASE_URL = "http://20.207.122.201/evaluation-service";
+// export const get_Notifications = async (token, params = {}) => {
+//   try {
+//     const response = await axios.get("/evaluation-service/notifications", {
+//       headers: {
+//         Authorization: `Bearer ${token}`,
+//       },
+//       params,
+//     });
 
-export const get_Notifications = async (token, params = {}) => {
+//     await Log("frontend", "info", "api", "Fetched notifications");
+
+//     return response.data.notifications;
+//   } catch (error) {
+//     await Log("frontend", "error", "api", "Fail to fetch notifications");
+//     return [];
+//   }
+// };
+export const get_Notifications = async (token, type) => {
   try {
-    const response = await axios.get(`${BASE_URL}/notifications`, {
+    const params = {
+      limit: 10,  
+      page: 1,
+    };
+
+    if (type) {
+      params.notification_type = type;
+    }
+
+    const res = await axios.get("/evaluation-service/notifications", {
       headers: {
         Authorization: `Bearer ${token}`,
       },
       params,
     });
 
-    await Log("frontend", "info", "api", "Fetched notifications");
-
-    return response.data.notifications;
+    return res.data.notifications;
   } catch (error) {
-    await Log("frontend", "error", "api", "Fail to fetch notifications");
     return [];
   }
 };
